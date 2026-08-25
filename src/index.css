@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #a07a52;
+  --color-accent-soft: #c9a98a;
+  --color-accent-deep: #6b4f33;
+  --color-bg: #e8dfc9;
+  --color-bg-2: #d9cdb1;
+  --color-bg-secondary: #ffffff;
+  --color-text: #1a1814;
+  --color-text-secondary: #6b6558;
+  --color-border: #1a1814;
+  --color-accent: #1a1814;
+  --vsq: calc(0.5vw + 0.5vh);
+  --base: 8.84603px;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.font-sans-ui {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #1a1814;
+  color: #c9a98a;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #e8dfc9;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 24, 20, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 24, 20, 0.4);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(10px, -10px); }
+  50% { transform: translate(-5px, -20px); }
+  75% { transform: translate(-15px, -5px); }
+  100% { transform: translate(0, 0); }
+}
+.animate-drift { animation: drift 20s ease-in-out infinite; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(26, 24, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 24, 20, 0.06) 1px, transparent 1px);
+  background-size: calc(var(--vsq) * 6) calc(var(--vsq) * 6);
+}
+
+.noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.grain { position: relative; }
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+.btn-primary {
+  background: #1a1814;
+  color: #c9a98a;
+  border-radius: 4px;
+  padding: calc(var(--base) * 1.5) calc(var(--base) * 2.5);
+  font-size: 13.9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-primary:hover {
+  background: #2a2620;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #1a1814;
+  border: 1px solid rgba(26, 24, 20, 0.25);
+  border-radius: 4px;
+  padding: calc(var(--base) * 1.5) calc(var(--base) * 2.5);
+  font-size: 13.9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: #1a1814;
+  color: #1a1814;
+  background: rgba(26, 24, 20, 0.04);
+}
+
+.text-accent { color: #1a1814; }
+.text-accent-lime { color: #1a1814; }
+
+.surface-card {
+  background: rgba(26, 24, 20, 0.03);
+  border: 1px solid rgba(26, 24, 20, 0.12);
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
+}
+
+.surface-card-light {
+  background: #ffffff;
+  color: #1a1814;
+  border: 1px solid #1a1814;
+  border-radius: 4px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(26, 24, 20, 0.12);
+}
+.divider-vertical {
+  width: 1px;
+  background: rgba(26, 24, 20, 0.12);
+}
+
+/* beige surface variants */
+.bg-beige { background-color: #e8dfc9; }
+.bg-beige-2 { background-color: #d9cdb1; }
+.bg-beige-3 { background-color: #efe7d3; }
+.text-ink { color: #1a1814; }
+.text-ink-muted { color: #6b6558; }
+.border-ink { border-color: rgba(26, 24, 20, 0.15); }
